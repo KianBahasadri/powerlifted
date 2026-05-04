@@ -18,6 +18,10 @@ if (APPLE AND CMAKE_CXX_COMPILER_ID MATCHES "Clang")
     add_compile_options(-std=gnu++17 -Wno-error=deprecated-builtins -Wno-vla)
 endif()
 
+if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+    add_compile_options(-Wno-error=stringop-overflow)
+endif()
+
 
 # Release
 set(CMAKE_CXX_FLAGS_RELEASE
